@@ -57,3 +57,18 @@ app.include_router(api)
 media_path = Path(settings.media_dir)
 (media_path / "uploads").mkdir(parents=True, exist_ok=True)
 app.mount("/media", StaticFiles(directory=media_path), name="media")
+
+# Production: serve the built React app from the same origin, with SPA fallback.
+dist_path = Path(settings.frontend_dist)
+if (dist_path / "index.html").is_file():
+    from fastapi import HTTPException
+    from fastapi.responses import FileResponse
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def spa(full_path: str):
+        if full_path.startswith(("api/", "media/")):
+            raise HTTPException(status_code=404)
+        candidate = (dist_path / full_path).resolve()
+        if candidate.is_file() and dist_path.resolve() in candidate.parents:
+            return FileResponse(candidate)
+        return FileResponse(dist_path / "index.html")
