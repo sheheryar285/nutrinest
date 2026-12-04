@@ -49,7 +49,19 @@ class Settings(BaseSettings):
     seed_admin_password: str = "Admin@12345"
 
     media_dir: str = "media"
+    # Built React app; when the folder exists the API also serves the storefront.
+    frontend_dist: str = "frontend_dist"
     max_upload_bytes: int = 5 * 1024 * 1024
+
+    @field_validator("database_url", "test_database_url", mode="before")
+    @classmethod
+    def use_psycopg_driver(cls, value: object) -> object:
+        # Railway provides postgresql://...; SQLAlchemy needs the psycopg driver name.
+        if isinstance(value, str):
+            for prefix in ("postgresql://", "postgres://"):
+                if value.startswith(prefix):
+                    return "postgresql+psycopg://" + value[len(prefix) :]
+        return value
 
     @field_validator("cors_origins", mode="before")
     @classmethod

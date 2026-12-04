@@ -15,7 +15,7 @@ dashboard (live sales figures, orders, products, inventory, customers, coupons).
 | Database | PostgreSQL 17 (Docker Compose) |
 | Tests | pytest, Vitest + Testing Library, Playwright, Bruno |
 
-Documentation: [architecture & data flow](docs/ARCHITECTURE.md) ·
+Documentation: [architecture & data flow](docs/ARCHITECTURE.md) · [system design](docs/SYSTEM_DESIGN.md) ·
 [development log](docs/DEVELOPMENT_LOG.md) · [concepts to learn](docs/CONCEPTS.md) ·
 [image credits](docs/IMAGE_CREDITS.md)
 
