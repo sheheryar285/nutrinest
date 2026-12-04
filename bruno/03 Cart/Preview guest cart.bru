@@ -1,0 +1,27 @@
+meta {
+  name: Preview guest cart
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/cart/preview
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "items": [{ "variant_id": {{variantId}}, "quantity": 2 }]
+  }
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("prices come from the database", function() {
+    expect(res.body.items[0].unit_price).to.equal(bru.getVar('variantPrice'));
+  });
+}

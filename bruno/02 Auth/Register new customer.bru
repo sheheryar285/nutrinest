@@ -1,0 +1,42 @@
+meta {
+  name: Register new customer
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "full_name": "Bruno Tester",
+    "email": "{{newEmail}}",
+    "phone": "03001234567",
+    "password": "BrunoTest123"
+  }
+}
+
+script:pre-request {
+  bru.setVar("newEmail", "bruno." + Date.now() + "@example.com");
+}
+
+script:post-response {
+  bru.setVar("customerToken", res.body.access_token);
+}
+
+tests {
+  test("responds 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("never returns the password hash", function() {
+    expect(JSON.stringify(res.body)).to.not.contain('password');
+  });
+}
+
+docs {
+  Creates a throwaway customer so the cart/order requests below never touch the seeded demo accounts.
+}

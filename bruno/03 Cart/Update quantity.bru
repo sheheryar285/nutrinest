@@ -1,0 +1,32 @@
+meta {
+  name: Update quantity
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/cart/items/{{cartItemId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "quantity": 2
+  }
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("line total = price x 2", function() {
+    const l = res.body.items[0];
+    expect(Number(l.line_total)).to.equal(Number(l.unit_price) * 2);
+  });
+}

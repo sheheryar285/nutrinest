@@ -1,0 +1,21 @@
+meta {
+  name: Store config
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/store/config
+  body: none
+  auth: none
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("money is sent as a decimal string", function() {
+    expect(res.body.shipping_fee).to.be.a("string");
+  });
+}

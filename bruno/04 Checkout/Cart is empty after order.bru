@@ -1,0 +1,25 @@
+meta {
+  name: Cart is empty after order
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/cart
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("cart was cleared", function() {
+    expect(res.body.items.length).to.equal(0);
+  });
+}

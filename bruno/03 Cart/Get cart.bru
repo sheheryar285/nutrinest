@@ -1,0 +1,25 @@
+meta {
+  name: Get cart
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/cart
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("total = subtotal + shipping", function() {
+    expect(Number(res.body.total)).to.equal(Number(res.body.subtotal) + Number(res.body.shipping_fee));
+  });
+}

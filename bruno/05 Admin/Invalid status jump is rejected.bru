@@ -1,0 +1,27 @@
+meta {
+  name: Invalid status jump is rejected
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/orders/{{orderId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "status": "pending"
+  }
+}
+
+tests {
+  test("is refused", function() {
+    expect(res.status).to.be.oneOf([400, 409, 422]);
+  });
+}

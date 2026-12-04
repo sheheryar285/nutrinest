@@ -1,0 +1,59 @@
+meta {
+  name: Place COD order (tampered total)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "shipping": {
+      "full_name": "Bruno Tester",
+      "phone": "0300 1234567",
+      "email": "bruno@example.com",
+      "address": "House 1, Street 2, Gulberg III",
+      "city": "Lahore",
+      "postal_code": "54000"
+    },
+    "payment_method": "cod",
+    "notes": "Placed from the Bruno collection",
+    "save_address": false,
+    "total_amount": "1.00",
+    "items": [
+      {
+        "variant_id": 1,
+        "price": "1.00"
+      }
+    ]
+  }
+}
+
+script:post-response {
+  bru.setVar("orderId", res.body.id);
+  bru.setVar("orderNumber", res.body.order_number);
+}
+
+tests {
+  test("responds 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("uses server prices, not the tampered total", function() {
+    expect(res.body.total_amount).to.not.equal('1.00');
+    expect(Number(res.body.items[0].unit_price)).to.equal(Number(bru.getVar('variantPrice')));
+  });
+
+  test("starts as pending COD", function() {
+    expect(res.body.order_status).to.equal('pending');
+    expect(res.body.payment_method).to.equal('cod');
+  });
+}

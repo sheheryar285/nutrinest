@@ -1,0 +1,25 @@
+meta {
+  name: Dashboard stats
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/admin/stats
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("has 30 days of sales", function() {
+    expect(res.body.sales_last_30_days.length).to.equal(30);
+  });
+}

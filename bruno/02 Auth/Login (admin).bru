@@ -1,0 +1,32 @@
+meta {
+  name: Login (admin)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{adminEmail}}",
+    "password": "{{adminPassword}}"
+  }
+}
+
+script:post-response {
+  bru.setVar("adminToken", res.body.access_token);
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("is an admin", function() {
+    expect(res.body.user.role).to.equal('admin');
+  });
+}

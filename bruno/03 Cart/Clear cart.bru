@@ -1,0 +1,21 @@
+meta {
+  name: Clear cart
+  type: http
+  seq: 2
+}
+
+delete {
+  url: {{baseUrl}}/cart
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("responds 204", function() {
+    expect(res.status).to.equal(204);
+  });
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Payment options
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/checkout/payment-options
+  body: none
+  auth: none
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("COD is available, online is a placeholder", function() {
+    const cod = res.body.find(o => o.method === 'cod');
+    expect(cod.available).to.equal(true);
+  });
+}

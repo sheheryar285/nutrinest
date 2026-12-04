@@ -1,0 +1,17 @@
+meta {
+  name: Unknown product is 404
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/products/no-such-product
+  body: none
+  auth: none
+}
+
+tests {
+  test("responds 404", function() {
+    expect(res.status).to.equal(404);
+  });
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Confirm order
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/orders/{{orderId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "status": "confirmed"
+  }
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("is confirmed", function() {
+    expect(res.body.order_status).to.equal('confirmed');
+  });
+}

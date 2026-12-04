@@ -1,0 +1,27 @@
+meta {
+  name: Check coupon
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/checkout/coupon
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "code": "WELCOME10"
+  }
+}
+
+tests {
+  test("answers with a discount or a clear reason", function() {
+    expect(res.status).to.be.oneOf([200, 400]);
+  });
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Related products
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/products/{{productId}}/related
+  body: none
+  auth: none
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

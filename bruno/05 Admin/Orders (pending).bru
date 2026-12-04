@@ -1,0 +1,25 @@
+meta {
+  name: Orders (pending)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/admin/orders?status=pending
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: pending
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -1,0 +1,42 @@
+meta {
+  name: Add item (with a fake price)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/cart/items
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "variant_id": {{variantId}},
+    "quantity": 1,
+    "price": "1.00",
+    "unit_price": "1.00"
+  }
+}
+
+script:post-response {
+  bru.setVar("cartItemId", res.body.items[0].id);
+}
+
+tests {
+  test("responds 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("ignores the price sent by the client", function() {
+    expect(res.body.items[0].unit_price).to.equal(bru.getVar('variantPrice'));
+  });
+}
+
+docs {
+  The extra price fields are ignored: the API only reads variant_id and quantity.
+}

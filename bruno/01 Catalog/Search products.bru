@@ -1,0 +1,21 @@
+meta {
+  name: Search products
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/products?q=dates
+  body: none
+  auth: none
+}
+
+params:query {
+  q: dates
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

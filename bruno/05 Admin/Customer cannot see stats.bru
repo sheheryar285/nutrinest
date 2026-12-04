@@ -1,0 +1,21 @@
+meta {
+  name: Customer cannot see stats
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/stats
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("responds 403", function() {
+    expect(res.status).to.equal(403);
+  });
+}

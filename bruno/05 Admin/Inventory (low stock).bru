@@ -1,0 +1,25 @@
+meta {
+  name: Inventory (low stock)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/admin/inventory?low_stock=true
+  body: none
+  auth: bearer
+}
+
+params:query {
+  low_stock: true
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

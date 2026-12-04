@@ -1,0 +1,33 @@
+meta {
+  name: List products (filtered)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/products?category=almonds&in_stock=true&sort=price_asc&page=1&page_size=12
+  body: none
+  auth: none
+}
+
+params:query {
+  category: almonds
+  in_stock: true
+  sort: price_asc
+  page: 1
+  page_size: 12
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("is a page of products", function() {
+    expect(res.body).to.have.keys('items','total','page','page_size','pages');
+  });
+
+  test("all items are in the requested category", function() {
+    res.body.items.forEach(p => expect(p.category.slug).to.equal('almonds'));
+  });
+}

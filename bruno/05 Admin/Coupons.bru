@@ -1,0 +1,21 @@
+meta {
+  name: Coupons
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/admin/coupons
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

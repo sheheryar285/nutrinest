@@ -1,0 +1,27 @@
+meta {
+  name: Quantity over limit is rejected
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/cart/items/{{cartItemId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "quantity": 500
+  }
+}
+
+tests {
+  test("is refused", function() {
+    expect(res.status).to.be.oneOf([400, 409, 422]);
+  });
+}

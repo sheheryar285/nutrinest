@@ -1,0 +1,28 @@
+meta {
+  name: Login (demo customer)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{customerEmail}}",
+    "password": "{{customerPassword}}"
+  }
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("returns a bearer token", function() {
+    expect(res.body.token_type).to.equal('bearer');
+  });
+}

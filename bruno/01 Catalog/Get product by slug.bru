@@ -1,0 +1,28 @@
+meta {
+  name: Get product by slug
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/products/mamra-almonds
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const v = res.body.variants.find(v => v.stock_quantity > 0);
+  bru.setVar("productId", res.body.id);
+  bru.setVar("variantId", v.id);
+  bru.setVar("variantPrice", v.price);
+}
+
+tests {
+  test("responds 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("has package-size variants", function() {
+    expect(res.body.variants.length).to.be.greaterThan(0);
+  });
+}

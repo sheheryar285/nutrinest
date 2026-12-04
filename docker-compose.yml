@@ -1,0 +1,26 @@
+# Local development services.
+#   docker compose up -d db     → start PostgreSQL in the background
+#   docker compose down         → stop it (data is kept in the named volume)
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: nutrinest-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nutrinest}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nutrinest_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-nutrinest}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - nutrinest_pgdata:/var/lib/postgresql/data
+      # Creates the separate test database on first start.
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nutrinest} -d ${POSTGRES_DB:-nutrinest}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  nutrinest_pgdata:
